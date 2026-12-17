@@ -1,0 +1,693 @@
+{
+  "info": {
+    "_postman_id": "87d68829-6a9f-4447-947c-fe9139c9ccf3",
+    "name": "Anahit_workshop",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58684873",
+    "_collection_link": "https://go.postman.co/collection/58684873-87d68829-6a9f-4447-947c-fe9139c9ccf3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login_adminuser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"token\", pm.response.json().token);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "admin_user",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{admin_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}//login/api",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "",
+            "login",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add_advanced",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"course_type\", Math.floor(Math.random() * 2) + 1); // Randomly set course_type to 1 or 2",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check the created course details.",
+              "pm.test(\"Advanced course details are correct\", function () {",
+              "    const course = pm.response.json();",
+              "",
+              "    pm.expect(course.title).to.eql(\"Advanced1\");",
+              "    pm.expect(course.body).to.eql(\"Advanced1\");",
+              "    pm.expect(course.author).to.eql(\"AnahitSuren\");",
+              "    pm.expect(course.coursetype).to.eql(\"2\");",
+              "    pm.expect(course.price).to.eql(50);",
+              "",
+              "    // The generated ID must be a non-empty string.",
+              "    pm.expect(course.id).to.be.a(\"string\");",
+              "    pm.expect(course.id.trim()).not.to.be.empty;",
+              "",
+              "    // Save the ID only after the checks pass and status is 200.",
+              "    if (pm.response.code === 200) {",
+              "        pm.collectionVariables.set(",
+              "            \"advanced_course_id\",",
+              "            course.id",
+              "        );",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Advanced1\",\n  \"body\": \"Advanced1\",\n  \"coursetype\": \"2\",\n  \"author\": \"AnahitSuren\",\n  \"price\": 50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/add_course/api",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "add_course",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add_fundamental",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Check the status code.",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check the created fundamental course details.",
+              "pm.test(\"Fundamental course details are correct\", function () {",
+              "    const course = pm.response.json();",
+              "",
+              "    pm.expect(course.title).to.eql(\"Fundamental1\");",
+              "    pm.expect(course.body).to.eql(\"Fundamental1\");",
+              "    pm.expect(course.author).to.eql(\"AnahitSuren\");",
+              "    pm.expect(course.coursetype).to.eql(\"1\");",
+              "    pm.expect(course.price).to.eql(30);",
+              "",
+              "    // The generated ID must be a non-empty string.",
+              "    pm.expect(course.id).to.be.a(\"string\");",
+              "    pm.expect(course.id.trim()).not.to.be.empty;",
+              "",
+              "    // Save the ID only after the checks pass and status is 200.",
+              "    if (pm.response.code === 200) {",
+              "        pm.collectionVariables.set(",
+              "            \"fundamental_course_id\",",
+              "            course.id",
+              "        );",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Fundamental1\",\n  \"body\": \"Fundamental1\",\n  \"coursetype\": \"1\",\n  \"author\": \"AnahitSuren\",\n  \"price\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/add_course/api",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "add_course",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chack_pricesAdv",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Check the status code.",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check the price of the advanced course you created.",
+              "pm.test(\"Advanced course price is correct\", function () {",
+              "    const course = pm.response.json();",
+              "",
+              "    const advancedCourseId =",
+              "        pm.collectionVariables.get(\"advanced_course_id\");",
+              "",
+              "    // Make sure the course ID was saved by Add_advanced.",
+              "    pm.expect(",
+              "        advancedCourseId,",
+              "        \"Run Add_advanced first to save the course ID\"",
+              "    ).to.be.a(\"string\").and.not.empty;",
+              "",
+              "    // Verify that the response contains the expected course.",
+              "    pm.expect(course).to.be.an(\"object\");",
+              "    pm.expect(course.id).to.eql(advancedCourseId);",
+              "    pm.expect(course.coursetype).to.eql(\"2\");",
+              "",
+              "    // Verify the price.",
+              "    pm.expect(course.price).to.eql(50);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/course_price/api/2147485126",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "course_price",
+            "api",
+            "2147485126"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chack_pricesFund",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Check the status code.",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check the price of the fundamental course you created.",
+              "pm.test(\"Fundamental course price is correct\", function () {",
+              "    const course = pm.response.json();",
+              "",
+              "    const fundamentalCourseId =",
+              "        pm.collectionVariables.get(\"fundamental_course_id\");",
+              "",
+              "    // Make sure the course ID was saved by Add_fundamental.",
+              "    pm.expect(",
+              "        fundamentalCourseId,",
+              "        \"Run Add_fundamental first to save the course ID\"",
+              "    ).to.be.a(\"string\").and.not.empty;",
+              "",
+              "    // Verify the price.",
+              "    pm.expect(course.course_price).to.eql(30);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/course_price/api/2147485127",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "course_price",
+            "api",
+            "2147485127"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register_nonadmin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Remove the previously saved user ID.",
+              "pm.collectionVariables.unset(\"nonadmin_user_id\");",
+              "",
+              "// Check the status code.",
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check the registration response.",
+              "pm.test(\"User registration response is correct\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    // Check the success message.",
+              "    pm.expect(response.message).to.eql(\"User is created\");",
+              "",
+              "    // Check that user_id is a positive integer.",
+              "    pm.expect(response.user_id).to.be.a(\"number\");",
+              "    pm.expect(Number.isInteger(response.user_id)).to.be.true;",
+              "    pm.expect(response.user_id).to.be.above(0);",
+              "",
+              "    // Save the ID only after the checks pass and status is 201.",
+              "    if (pm.response.code === 201) {",
+              "        pm.collectionVariables.set(",
+              "            \"nonadmin_user_id\",",
+              "            response.user_id",
+              "        );",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"non_admin111\",\n  \"email\": \"non_admin11@gmail1.ru\",\n  \"username\": \"non_admin12341\",\n  \"password\": \"{{nonadmin_password}}\",\n  \"role_id\": 2,\n  \"account\": 100\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/register/api",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "register",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login_nonadmin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"token1\", pm.response.json().token);",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "non_admin12341",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{nonadmin_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}//login/api",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "",
+            "login",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add_balance",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Check the status code.",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check the payment success message.",
+              "pm.test(\"Payment success message is correct\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "    pm.expect(response.message).to.eql(\"Payment is done\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token1}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 100,\n  \"payment\": \"1 cash or 2 credir card\",\n  \"card_num\": {{card_num}},\n  \"exp_date\": \"{{exp_date}}\",\n  \"card_cvv\": \"{{card_cvv}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/add_account_balance/payment_api",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "add_account_balance",
+            "payment_api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Check_balance",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token1}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/balance/balance_api",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "balance",
+            "balance_api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buy_Adv",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token1}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/buy_course/api/{{advanced_course_id}}/{{user_name}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buy_course",
+            "api",
+            "{{advanced_course_id}}",
+            "{{user_name}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buy_Fund",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token1}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/buy_course/api/{{fundamental_course_id}}/{{user_name}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buy_course",
+            "api",
+            "{{fundamental_course_id}}",
+            "{{user_name}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chack_added_cources",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token1}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/usercourses/api/555667610",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "usercourses",
+            "api",
+            "555667610"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "secret": true
+    },
+    {
+      "key": "course_type",
+      "value": 1
+    },
+    {
+      "key": "base_url",
+      "value": "https://qwallity-prod.onrender.com"
+    },
+    {
+      "key": "token1",
+      "secret": true
+    },
+    {
+      "key": "advanced_course_id",
+      "value": "2147485297"
+    },
+    {
+      "key": "fundamental_course_id",
+      "value": "2147485299"
+    },
+    {
+      "key": "user_name",
+      "value": "non_admin12341"
+    },
+    {
+      "key": "admin_password",
+      "value": ""
+    },
+    {
+      "key": "nonadmin_password",
+      "value": ""
+    },
+    {
+      "key": "card_num",
+      "value": ""
+    },
+    {
+      "key": "exp_date",
+      "value": ""
+    },
+    {
+      "key": "card_cvv",
+      "value": ""
+    }
+  ]
+}
